@@ -19,6 +19,10 @@ workflows:
       - name: Initialize Git submodules
         script: |
           git submodule update --init --recursive
+          if [ ! -f "MPVKit/Package.swift" ]; then
+            rm -rf MPVKit
+            git clone --depth 1 --branch Nuvio https://github.com/NuvioMedia/MPVKit.git MPVKit
+          fi
       - name: Set up Gradle gradlew executable
         script: |
           chmod +x gradlew
