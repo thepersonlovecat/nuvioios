@@ -26,6 +26,7 @@ workflows:
       - name: Set up Gradle gradlew executable
         script: |
           chmod +x gradlew
+          [ -f local.properties ] || touch local.properties
       - name: Build iOS Unsigned Archive
         script: |
           xcodebuild archive \
